@@ -20,6 +20,11 @@ export const socialLinks: SocialLink[] = [
     ariaLabel: 'Twitter/X Profile (@JehandadX)',
     icon: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z',
   },
+  {
+    href: 'https://www.freelancer.com/u/logicbugg',
+    ariaLabel: 'Freelancer Profile',
+    icon: 'M14.096 3.076l1.634 2.292L24 3.076M5.503 20.924l4.474-4.374-2.692-2.89m6.133-10.584L11.027 5.23l4.022.15M4.124 3.077l.857 1.76 4.734.294m-3.058 7.072l3.497-6.522L0 5.13m7.064 7.485l3.303 3.548 3.643-3.57 1.13-6.652-4.439-.228Z',
+  },
 ];
 
 export const resumeLink = {

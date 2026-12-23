@@ -13,7 +13,7 @@ export interface Job {
 export const careerData: Job[] = [
   {
     name: 'xmap.ai',
-    role: 'Co-Founder & CTO',
+    role: 'Senior Consultant',
     period: '2023–Present',
     logo: '/images/companies/xmap-ai.png',
     website: 'https://xmap.ai',
@@ -72,13 +72,28 @@ export const careerData: Job[] = [
   },
   {
     name: 'Erly Stage Studios',
-    role: 'CTO',
+    role: 'Co-Founder & CTO',
     period: '2013–2015',
     logo: '/images/companies/erly-stage-studios.png',
     website: 'https://erlystagestudios.com',
     story:
       'There from day one: setting up the office, hiring the founding team, registering the company in Dubai and pitching to investors at TechCrunch. We raised £50K in pre-seed funding, and I worked as a full-stack engineer throughout.',
     highlights: ['£50K pre-seed', 'Founding team', 'AWS and Node.js'],
+  },
+  {
+    name: 'Freelancer',
+    role: 'Freelance Android & Java Developer',
+    period: '2011–2013',
+    logo: '/images/companies/freelancer.svg',
+    website: 'https://www.freelancer.com/u/logicbugg',
+    story:
+      'Where I started out: 30 projects, mostly Android apps, for independent clients. The work ranged from porting an iPhone app to Android to updating existing apps, fixing bugs and adding licensing. My profile holds a 5.0 rating across 30 reviews, with every job completed, on time and on budget.',
+    highlights: [
+      '5.0 from 30 reviews',
+      '100% on time and on budget',
+      'iPhone to Android port',
+      'Java',
+    ],
   },
   {
     name: '10Pearls',
