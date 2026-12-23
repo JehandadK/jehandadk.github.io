@@ -1,26 +1,18 @@
 import '../styles/global.css';
 
-import { initParticlesEngine } from '@tsparticles/react';
-import { loadSlim } from '@tsparticles/slim';
+import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
 import type { AppProps } from 'next/app';
-import { useEffect } from 'react';
 
 import { ThemeProvider } from '../context/ThemeContext';
 
 function MyApp({ Component, pageProps }: AppProps) {
-  // Initialize particles engine once per application lifetime
-  useEffect(() => {
-    initParticlesEngine(async (engine) => {
-      // Load only the slim bundle to reduce bundle size
-      await loadSlim(engine);
-    }).catch((error) => {
-      console.error('Failed to initialize particles engine:', error);
-    });
-  }, []);
-
   return (
     <ThemeProvider>
-      <Component {...pageProps} />
+      <LazyMotion features={domAnimation} strict>
+        <MotionConfig reducedMotion="user">
+          <Component {...pageProps} />
+        </MotionConfig>
+      </LazyMotion>
     </ThemeProvider>
   );
 }

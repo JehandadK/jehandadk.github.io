@@ -18,63 +18,8 @@ html {
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes scale-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes slide-in {
-  from {
-    opacity: 0;
-    transform: translateX(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
 .animate-spin-slow {
   animation: spin-slow 20s linear infinite;
-}
-
-/* Simple fade - smoothest, no flicker */
-.animate-fade-in-up {
-  animation: fade-in 0.4s ease-out forwards;
-}
-
-/* Alternative: subtle scale - smooth grow effect */
-.animate-scale-in {
-  animation: scale-in 0.4s ease-out forwards;
-}
-
-/* Alternative: slide from left - directional reveal */
-.animate-slide-in {
-  animation: slide-in 0.4s ease-out forwards;
-}
-
-/* Company logo animations */
-.company-logo {
-  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.company-logo:hover {
-  transform: translateY(-8px) scale(1.05);
 }
 
 @layer base {
@@ -130,15 +75,87 @@ html {
   }
   
   body {
-    @apply bg-white dark:bg-dark text-foreground transition-colors duration-300;
+    @apply bg-gray-100 dark:bg-dark text-foreground transition-colors duration-300;
   }
-  
-  /* Dark mode specific styles */
-  .dark a {
-    @apply text-blue-400 hover:text-blue-300;
+}
+
+/* Hero name: letters rise in one after another. The gradient lives on each
+   letter because background-clip breaks when children are transformed. */
+.hero-letter {
+  display: inline-block;
+  padding: 0.08em 0;
+  background-image: linear-gradient(
+    90deg,
+    #ff6b6b,
+    #4ecdc4,
+    #45b7d1,
+    #96ceb4,
+    #dda0dd,
+    #ff6b6b
+  );
+  background-size: 1400% 100%;
+  /* Resting position, seen when reduced motion turns the animation off. */
+  background-position: calc(var(--i) * 6%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    letter-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.3) both,
+    letter-gradient 12s linear infinite;
+  animation-delay:
+    calc(0.5s + var(--i) * 45ms),
+    calc(var(--i) * -0.55s);
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) rotate(8deg);
   }
-  
-  .dark button {
-    @apply bg-gray-800 hover:bg-gray-700;
+}
+
+/* Runs right to left so neighbouring letters stay on neighbouring colours. */
+@keyframes letter-gradient {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+.hero-fade {
+  animation: hero-fade 0.8s ease-out 1.2s both;
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Theme switch: the new theme grows as a circle from the button. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching *,
+.theme-switching body {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }

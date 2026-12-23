@@ -798,20 +798,27 @@ function startServer() {
     // Serve version data (API routes first!)
     if (pathname.startsWith('/api/version/')) {
       const versionName = pathname.replace('/api/version/', '');
-      
+
       // Load fresh version data for each request
       const currentVersionsData = loadVersionsData();
-      const versionData = currentVersionsData.find((v) => v.version === versionName);
+      const versionData = currentVersionsData.find(
+        (v) => v.version === versionName,
+      );
 
       if (versionData) {
-        res.writeHead(200, { 
+        res.writeHead(200, {
           'Content-Type': 'application/json',
-          'Access-Control-Allow-Origin': '*'
+          'Access-Control-Allow-Origin': '*',
         });
         res.end(JSON.stringify(versionData));
       } else {
         res.writeHead(404, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Version not found', available: currentVersionsData.map(v => v.version) }));
+        res.end(
+          JSON.stringify({
+            error: 'Version not found',
+            available: currentVersionsData.map((v) => v.version),
+          }),
+        );
       }
       return;
     }

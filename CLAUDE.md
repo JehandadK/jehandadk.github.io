@@ -49,6 +49,8 @@ npm run build-stats      # Build with bundle analyzer enabled
 - Persists theme preference in localStorage
 - Applies `dark` class to `document.documentElement` for Tailwind dark mode
 - Default theme is dark mode
+- An inline script in `_document.tsx` applies the saved theme before first paint
+- `toggleTheme({ x, y })` reveals the new theme as a circle from that point
 - Theme state accessible via `useTheme()` hook throughout app
 
 **Implementation pattern**:
@@ -62,20 +64,27 @@ const Component = () => {
 };
 ```
 
-### Particle Background System
-**Global animated background** using `@tsparticles/react`:
-- Initialized once in `_app.tsx` using `initParticlesEngine` with slim bundle
-- Background component (`src/background/Background.tsx`) wraps content with interactive particles
-- Theme-aware configuration: particle count, opacity, colors adjust based on dark/light mode
-- Interaction modes: hover (bubble effect), click (repulse effect)
+### Constellation Background
+**Full-page canvas particle field** with no library:
+- `src/background/constellation.ts` holds the simulation: dots form a `</>` glyph on load, scatter, then drift
+- Dots link to the pointer, and a click pushes them away
+- `src/background/Background.tsx` mounts it once, from `templates/Base.tsx`
+- The canvas sits at `z-0` with `pointer-events: none`; page content must stay above it in a `z-10` wrapper
+- Draws a single static frame under `prefers-reduced-motion`
+
+### Motion
+- Uses `motion/react` with `LazyMotion strict`: import `m`, not `motion`
+- `MotionConfig reducedMotion="user"` is set in `_app.tsx`; CSS animations are disabled for reduced motion in `global.css`
 
 ### Component Organization
 ```
 src/
-├── templates/          # Page-level compositions (Hero, Base, Companies)
+├── templates/          # Page-level compositions (Hero, Base, Career)
 ├── layout/            # Layout components (Meta, Section)
 ├── navigation/        # Navigation components (Navbar, ThemeSwitch)
-├── background/        # Particle background system
+├── background/        # Constellation canvas background
+├── career/            # Career timeline cards
+├── data/              # Hero and career content
 ├── hero/              # Hero section components
 ├── feature/           # Feature row components
 ├── button/            # Button components
@@ -88,7 +97,7 @@ src/
 ```
 
 ### Page Composition Pattern
-- `pages/index.tsx` → `templates/Base.tsx` → `templates/Hero.tsx` + `templates/Companies.tsx`
+- `pages/index.tsx` → `templates/Base.tsx` → `templates/Hero.tsx` + `templates/Career.tsx`
 - Templates compose sections using layout components
 - All templates wrapped in `ThemeProvider` at `_app.tsx` level
 
@@ -140,6 +149,9 @@ Edit `src/config/social-links.ts` to add/modify social media icons in navbar. Ea
 - `href`: URL
 - `ariaLabel`: Accessibility label
 - `icon`: SVG path data
+
+### Editing Career Entries
+Edit `src/data/career.ts`. Jobs with a `story` expand in place; jobs without one link straight to the company site.
 
 ### Extending Visual Tests
 Add new animation scenarios in `scripts/capture-all.js` under `animationScenarios` array. Each scenario requires:

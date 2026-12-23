@@ -6,6 +6,7 @@
     "plugin:prettier/recommended"
   ],
   "rules": {
+    "no-console": "off",
     "prettier/prettier": [
       "error",
       {
@@ -15,6 +16,18 @@
     ]
   },
   "overrides": [
+    // Local Puppeteer tooling: sequential awaits and dev dependencies are expected
+    {
+      "files": ["scripts/**/*.js"],
+      "rules": {
+        "import/no-extraneous-dependencies": "off",
+        "no-await-in-loop": "off",
+        "no-restricted-syntax": "off",
+        "no-plusplus": "off",
+        "no-promise-executor-return": "off",
+        "global-require": "off"
+      }
+    },
     // Configuration for TypeScript files
     {
       "files": ["**/*.ts", "**/*.tsx"],
@@ -34,6 +47,7 @@
         "project": "./tsconfig.json"
       },
       "rules": {
+        "no-console": "off",
         "prettier/prettier": [
           "error",
           {

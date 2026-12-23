@@ -1,3 +1,4 @@
+/* eslint-disable class-methods-use-this, no-await-in-loop */
 // Screen capture utilities for GIF recording and screenshots
 
 export interface CaptureOptions {

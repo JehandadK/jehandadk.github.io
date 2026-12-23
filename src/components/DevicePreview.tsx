@@ -337,8 +337,13 @@ const DevicePreview: FC<DevicePreviewProps> = ({
             sizes
           </li>
           <li>• Toggle between light and dark themes to test both modes</li>
-          <li>• Use &quot;Start Screen Recording&quot; to capture your entire screen (including animations)</li>
-          <li>• Click &quot;Capture&quot; on individual devices for screenshots</li>
+          <li>
+            • Use &quot;Start Screen Recording&quot; to capture your entire
+            screen (including animations)
+          </li>
+          <li>
+            • Click &quot;Capture&quot; on individual devices for screenshots
+          </li>
           <li>• All previews update in real-time as you make changes</li>
           <li>• Files are automatically downloaded to your Downloads folder</li>
         </ul>
