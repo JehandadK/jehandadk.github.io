@@ -1,20 +1,27 @@
-import { companiesData } from '@/data/companies';
+import { Background } from '@/background/Background';
+import { careerData } from '@/data/career';
 import { heroData } from '@/data/hero';
 import { Meta } from '@/layout/Meta';
-import { AppConfig } from '@/utils/AppConfig';
-import Companies from '@/templates/Companies';
+import { Career } from '@/templates/Career';
 import { Hero } from '@/templates/Hero';
+import { AppConfig } from '@/utils/AppConfig';
 
 const Base = () => (
   <div className="text-gray-600 antialiased">
-    <Meta title={AppConfig.title} description={AppConfig.description} />
-    <Hero
-      name={heroData.name}
-      description={heroData.description}
-      scrollTargetId={heroData.scrollTargetId}
-      showScrollHint={heroData.showScrollHint}
+    <Meta
+      title={AppConfig.title}
+      description={AppConfig.description}
+      canonical={`${AppConfig.url}/`}
     />
-    <Companies companies={companiesData} />
+    <Background />
+    <main className="relative z-10">
+      <Hero
+        name={heroData.name}
+        roles={heroData.roles}
+        scrollTargetId={heroData.scrollTargetId}
+      />
+      <Career id={heroData.scrollTargetId} jobs={careerData} />
+    </main>
   </div>
 );
 

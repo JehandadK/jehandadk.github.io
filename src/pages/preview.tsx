@@ -1,4 +1,4 @@
-import { type NextPage } from 'next';
+import type { GetStaticProps, NextPage } from 'next';
 import Head from 'next/head';
 
 import DevicePreview from '../components/DevicePreview';
@@ -19,5 +19,9 @@ const PreviewPage: NextPage = () => {
     </>
   );
 };
+
+// Local tool only: leave it out of the exported production site.
+export const getStaticProps: GetStaticProps = async () =>
+  process.env.NODE_ENV === 'production' ? { notFound: true } : { props: {} };
 
 export default PreviewPage;

@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const puppeteer = require('puppeteer');
 const { PuppeteerScreenRecorder } = require('puppeteer-screen-recorder');
-const { spawn, exec } = require('child_process');
+const { spawn } = require('child_process');
 const net = require('net');
 
 // Configuration
@@ -66,10 +66,8 @@ const animationScenarios = [
     actions: async (page) => {
       await page.waitForTimeout(2000);
 
-      // Find theme toggle button - DarkModeSwitch creates an SVG button
-      const themeToggle = await page.$(
-        'svg[role="button"], button svg, [class*="DarkModeSwitch"], svg[class*="text-gray"]',
-      );
+      // Find theme toggle button - rendered by ThemeSwitch
+      const themeToggle = await page.$('[data-testid="theme-switch"]');
       if (themeToggle) {
         console.log('    Found theme toggle, clicking...');
         await themeToggle.click();
@@ -243,15 +241,7 @@ async function setTheme(page, targetTheme) {
       `    Current theme: ${currentTheme}, target: ${targetTheme}, trying toggle...`,
     );
 
-    // Try multiple selectors for the DarkModeSwitch
-    const selectors = [
-      'svg[role="button"]',
-      'button svg',
-      '[class*="DarkModeSwitch"]',
-      'svg[class*="text-gray"]',
-      'nav svg',
-      'header svg',
-    ];
+    const selectors = ['[data-testid="theme-switch"]'];
 
     let clicked = false;
     for (const selector of selectors) {
@@ -283,9 +273,7 @@ async function setTheme(page, targetTheme) {
   });
 
   if (finalTheme !== targetTheme) {
-    console.log(
-      `    Theme mismatch detected, forcing theme application...`,
-    );
+    console.log(`    Theme mismatch detected, forcing theme application...`);
     await page.evaluate((theme) => {
       if (theme === 'dark') {
         document.documentElement.classList.add('dark');

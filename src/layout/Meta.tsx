@@ -57,7 +57,16 @@ const Meta = (props: IMetaProps) => {
           url: props.canonical,
           locale: AppConfig.locale,
           site_name: AppConfig.site_name,
+          images: [
+            {
+              url: `${AppConfig.url}/assets/images/og.png`,
+              width: 1200,
+              height: 630,
+              alt: AppConfig.title,
+            },
+          ],
         }}
+        twitter={{ cardType: 'summary_large_image', handle: '@JehandadX' }}
       />
     </>
   );
